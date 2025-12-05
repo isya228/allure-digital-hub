@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DataHub ВУЗов Казахстана — мультиязычный</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+/* ====== (стили оставлены практически как у тебя, немного сокращены) ====== */
+:root{
+  --bg-1:#04061a; --bg-2:#07102a;
+  --accent1:#6c5ce7; --accent2:#2fb3ff;
+  --accent-strong:#7f67ff;
+  --glass: rgba(255,255,255,0.03);
+  --muted:#9fb0c8;
+  --card-radius:14px;
+  --ease:cubic-bezier(.2,.9,.3,1);
+  --text:#eaf3ff;
+  --header-h:76px;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial}
+html,body{height:100%;margin:0;background:
+  radial-gradient(900px 300px at 10% 10%, rgba(108,92,231,0.04), transparent),
+  linear-gradient(180deg,var(--bg-1),var(--bg-2));color:var(--text);-webkit-font-smoothing:antialiased}
+header{position:fixed;left:0;right:0;top:0;height:var(--header-h);display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px);z-index:60;background:linear-gradient(180deg, rgba(2,6,20,0.6), rgba(2,6,20,0.4))}
+.logo{width:58px;height:58px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 10px 30px rgba(80,55,150,0.18)}
+.header-text h1{margin:0;font-size:18px}
+.subtitle{color:var(--muted);font-size:13px;margin-top:3px}
+.lang-select{margin-left:12px;padding:8px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}
+.page-wrap{padding-top:calc(var(--header-h) + 12px)}
+.container{max-width:1200px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:320px 1fr 340px;gap:20px;align-items:start}
+@media (max-width:1050px){.container{grid-template-columns:1fr;padding:12px}}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.007)); padding:14px;border-radius:var(--card-radius);border:1px solid rgba(255,255,255,0.02);box-shadow:0 18px 50px rgba(0,0,0,0.6);backdrop-filter:blur(6px)}
+.search{display:flex;gap:8px;margin-bottom:12px}
+.search input{flex:1;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit;outline:none}
+.btn{padding:10px 14px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;cursor:pointer;font-weight:600;transition:transform .18s var(--ease),box-shadow .18s}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(47,83,150,0.12)}
+.unilist{display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 220px);overflow:auto;padding-right:6px}
+.uni{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--glass);cursor:pointer;border:1px solid rgba(255,255,255,0.02);transition:transform .22s var(--ease),box-shadow .22s}
+.uni:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 24px 60px rgba(10,10,30,0.6)}
+.thumb{width:78px;height:78px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+.thumb img{width:100%;height:100%;object-fit:contain;transition:transform .36s ease,filter .36s ease}
+.thumb img:hover{transform:scale(1.06);filter:drop-shadow(0 14px 36px rgba(0,0,0,0.6))}
+.meta strong{display:block}
+.meta .sub{font-size:12px;color:var(--muted)}
+.content{min-height:68vh;padding:14px}
+.hero{display:flex;gap:18px;align-items:center;margin-bottom:14px}
+.logo-large{width:140px;height:140px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)}
+.logo-large img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .36s ease}
+.title-block h2{margin:0;font-size:20px;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.title-block .muted{color:var(--muted);margin-top:6px}
+.summary{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.summary .text{flex:1}
+.summary .sides{width:220px;display:flex;flex-direction:column;gap:8px}
+.side-photo{height:100px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#081427;display:flex;align-items:center;justify-content:center}
+.side-photo img{width:100%;height:100%;object-fit:cover;transition:transform .36s ease}
+.sections{display:grid;grid-template-columns:1fr;gap:12px}
+.card{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.007), transparent);border:1px solid rgba(255,255,255,0.02);opacity:0;transform:translateY(12px);transition:all .46s var(--ease)}
+.card.show{opacity:1;transform:none}
+.programs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:800px){.programs-grid{grid-template-columns:1fr}}
+.program{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.02);transition:transform .16s var(--ease),box-shadow .16s;opacity:0;transform:translateY(8px)}
+.program:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.45)}
+.model-wrap{height:420px;border-radius:12px;overflow:hidden;background:#021224;border:1px solid rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center}
+.model-wrap img{width:100%;height:100%;object-fit:cover}
+.map-card{height:300px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#081426;display:flex;align-items:center;justify-content:center}
+.map-iframe{width:100%;height:100%;border:0;display:block}
+.compareCard{padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.008), transparent);border:1px solid rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:space-between}
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,20,0.6);display:flex;align-items:center;justify-content:center;z-index:220;opacity:0;pointer-events:none;transition:opacity .28s}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal{width:1100px;max-width:96%;background:linear-gradient(180deg,#07102a,#081433);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);transform:translateY(18px);transition:transform .28s;max-height:88vh;overflow:auto}
+.modal-backdrop.show .modal{transform:none}
+.center-screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:210;background:linear-gradient(180deg, rgba(2,6,20,0.86), rgba(2,6,20,0.86))}
+.welcome-card{width:920px;max-width:92%;background:linear-gradient(180deg,#07102a,#06102a);padding:28px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 30px 80px rgba(6,10,30,0.7);text-align:center}
+.welcome-card h2{margin:0 0 8px 0}
+.quiz-choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.choice{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;cursor:pointer}
+.choice.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border:none;box-shadow:0 18px 40px rgba(47,83,150,0.12)}
+.small{font-size:13px;color:var(--muted)}
+.footer{padding:18px;text-align:center;color:var(--muted);margin-top:18px}
+.diff-yes{background:linear-gradient(90deg, rgba(47,179,255,0.06), rgba(108,92,231,0.06));border-left:4px solid var(--accent2);padding-left:8px}
+.diff-no{opacity:0.5;padding-left:8px}
+@keyframes pulse {0%{box-shadow:0 0 0 rgba(124,92,255,0.12)}70%{box-shadow:0 0 40px rgba(124,92,255,0.06)}100%{box-shadow:0 0 0 rgba(124,92,255,0)}}
+.btn.pulse{animation:pulse 2.4s infinite}
+.icon{width:16px;height:16px;display:inline-block;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DH</div>
+  <div class="header-text">
+    <h1 id="siteTitle">DataHub — ВУЗы Казахстана</h1>
+    <div class="subtitle" id="siteSubtitle">Встроенные карты, подбор и подробные карточки</div>
+  </div>
+
+  <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+    <button class="btn ghost" id="btnExportJSON">Экспорт JSON</button>
+    <button class="btn ghost" id="btnImportJSON">Импорт</button>
+    <button class="btn" id="btnAdmin">Админ</button>
+    <select id="langSelect" class="lang-select" title="Выбрать язык">
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+      <option value="kz">Қазақша</option>
+    </select>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <div class="container">
+    <!-- LEFT -->
+    <aside class="panel" aria-label="Список вузов">
+      <div class="search">
+        <input id="q" placeholder="Поиск: KBTU, KazNU, KIMEP..." />
+        <button class="btn" id="btnSearch">Найти</button>
+      </div>
+
+      <div class="small" style="margin-bottom:8px" id="filtersLabel">Фильтры</div>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <select id="cityFilter" style="flex:1;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03)"><option value="">Все города</option></select>
+        <select id="typeFilter" style="width:120px;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.03)"><option value="">Тип</option><option value="public">Гос</option><option value="private">Част</option></select>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button class="btn ghost" id="btnClear">Сбросить</button>
+        <button class="btn" id="btnAdd">Добавить вуз</button>
+      </div>
+
+      <div class="unilist" id="list" role="list"></div>
+      <div class="small" style="margin-top:12px" id="hintPrefetch">Наведи на вуз — предзагрузка баннеров и туров.</div>
+    </aside>
+
+    <!-- CENTER -->
+    <main class="panel content" id="contentPanel" aria-live="polite">
+      <div id="mainPlaceholder">
+        <h2 style="margin-top:6px" id="welcomeH2">Добро пожаловать в DataHub</h2>
+        <p class="small" id="welcomeP">Выбери вуз слева — краткая карточка и кнопка «Подробнее» для расширенного контента. Нажми «Пройти опрос», чтобы подобрать вузы под тебя.</p>
+      </div>
+    </main>
+
+    <!-- RIGHT -->
+    <aside class="panel" aria-label="Сравнение">
+      <h3 style="margin:0 0 8px 0" id="compareTitle">Сравнение</h3>
+      <div class="small" id="compareHint">Отметь до 4 вузов для сравнения</div>
+      <div id="compare" style="margin-top:12px;display:flex;flex-direction:column;gap:10px"></div>
+      <div class="compare-actions">
+        <button class="btn pulse" id="btnCompare">Сравнить</button>
+        <button class="btn ghost" id="btnExportCSV">Экспорт CSV</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="welcomeRoot"></div>
+
+  <div class="footer" id="footerText">© DataHub — прототип. Для финальной версии подставь официальные данные и локальные медиаресурсы.</div>
+</div>
+
+<script>
+/* ================== Многоязычная версия: ключевые идеи ==================
+ - lang: текущий язык ('ru'|'en'|'kz')
+ - UI_STRINGS хранит UI-переводы
+ - UNIS содержит переводы для полей (name, short, mission, programs.titles и т.д.)
+ - При смене языка вызывается updateLanguage(), который перерисовывает UI
+*/
+
+// ---------- UI-переводы ----------
+const UI_STRINGS = {
+  ru: {
+    exportJSON: 'Экспорт JSON',
+    importJSON: 'Импорт',
+    admin: 'Админ',
+    filters: 'Фильтры',
+    hintPrefetch: 'Наведи на вуз — предзагрузка баннеров и туров.',
+    welcomeH2: 'Добро пожаловать в DataHub',
+    welcomeP: 'Выбери вуз слева — краткая карточка и кнопка «Подробнее» для расширенного контента. Нажми «Пройти опрос», чтобы подобрать вузы под тебя.',
+    btnSearch: 'Найти',
+    btnClear: 'Сбросить',
+    btnAdd: 'Добавить вуз',
+    compareTitle: 'Сравнение',
+    compareHint: 'Отметь до 4 вузов для сравнения',
+    btnCompare: 'Сравнить',
+    btnExportCSV: 'Экспорт CSV',
+    placeholderSearch: 'Поиск: KBTU, KazNU, KIMEP...',
+    welcomeEnter: 'Войти на сайт',
+    welcomeQuiz: 'Пройти опрос',
+    quizTime: 'Опрос займёт 3–5 минут.',
+    openProfile: 'Открыть профиль',
+    addToCompare: 'Добавить к сравнению',
+    openMap: 'Карта',
+    admission: 'Поступление',
+    openTour: 'Открыть тур',
+    more: 'Подробнее',
+    openMapModal: 'Открыть карту в большом окне'
+  },
+  en: {
+    exportJSON: 'Export JSON',
+    importJSON: 'Import',
+    admin: 'Admin',
+    filters: 'Filters',
+    hintPrefetch: 'Hover to preload banners and tours.',
+    welcomeH2: 'Welcome to DataHub',
+    welcomeP: 'Select a university on the left — short card and "Details" for full info. Click "Take quiz" to get personalized recommendations.',
+    btnSearch: 'Search',
+    btnClear: 'Reset',
+    btnAdd: 'Add university',
+    compareTitle: 'Compare',
+    compareHint: 'Select up to 4 universities to compare',
+    btnCompare: 'Compare',
+    btnExportCSV: 'Export CSV',
+    placeholderSearch: 'Search: KBTU, KazNU, KIMEP...',
+    welcomeEnter: 'Enter site',
+    welcomeQuiz: 'Take quiz',
+    quizTime: 'The quiz takes 3–5 minutes.',
+    openProfile: 'Open profile',
+    addToCompare: 'Add to compare',
+    openMap: 'Map',
+    admission: 'Admissions',
+    openTour: 'Open tour',
+    more: 'More',
+    openMapModal: 'Open map in large window'
+  },
+  kz: {
+    exportJSON: 'JSON экспорттау',
+    importJSON: 'Импорттау',
+    admin: 'Админ',
+    filters: 'Фильтрлер',
+    hintPrefetch: 'Қауіпсіздік үшін суреттер алдын ала жүктеледі.',
+    welcomeH2: 'DataHub-қа қош келдіңіз',
+    welcomeP: 'Сол жақтан оқу орнын таңдаңыз — қысқаша карточка және толық ақпарат үшін «Баяндама» батырмасы. Ұсыныс алу үшін «Сауалнама» батырмасын басыңыз.',
+    btnSearch: 'Іздеу',
+    btnClear: 'Тазалау',
+    btnAdd: 'Университет қосу',
+    compareTitle: 'Салыстыру',
+    compareHint: 'Салыстыру үшін 4 университетке дейін таңдаңыз',
+    btnCompare: 'Салыстыру',
+    btnExportCSV: 'CSV экспорт',
+    placeholderSearch: 'Іздеу: KBTU, KazNU, KIMEP...',
+    welcomeEnter: 'Сайтқа кіру',
+    welcomeQuiz: 'Сауалнама',
+    quizTime: 'Сауалнама 3–5 минутты алады.',
+    openProfile: 'Профиль ашу',
+    addToCompare: 'Салыстыруға қосу',
+    openMap: 'Карта',
+    admission: 'Қабылдау',
+    openTour: 'Турды ашу',
+    more: 'Толығырақ',
+    openMapModal: 'Картаны үлкен терезеде ашу'
+  }
+};
+
+// ---------- Данные университетов с переводами ----------
+const UNIS = [
+  {
+    id:'kbtu',
+    // имена по языкам
+    name: { ru: 'Kazakh-British Technical University (KBTU)', en: 'Kazakh-British Technical University (KBTU)', kz: 'Kazakh-British Technical University (KBTU)' },
+    city:'Алматы', type:'public',
+    short: { ru:'Инженерное образование, сильная связь с индустрией.', en:'Engineering education with strong industry ties.', kz:'Инженерлік білім, өнеркәсіппен тығыз байланыс.' },
+    full: { ru:'KBTU — сильные программы по ИТ и энергетике, активное сотрудничество с компаниями, лаборатории и стажировки.', en:'KBTU has strong IT and energy programs, active industry cooperation, labs and internships.', kz:'KBTU — IT және энергетика бойынша күшті бағдарламалар, компаниялармен серіктестік, зертханалар мен тағылымдамалар.' },
+    mission: { ru:'Подготовка инженеров и специалистов для нефтегазового, IT и финансового секторов.', en:'Preparing engineers and specialists for oil&gas, IT and finance sectors.', kz:'Мұнайгаз, IT және қаржы салалары үшін инженерлер дайындау.' },
+    programs: [
+      { code:'CS-BS', title:{ru:'Computer Science', en:'Computer Science', kz:'Компьютерлік ғылым'}, desc:{ru:'Алгоритмы, ИИ, базы данных, практика.', en:'Algorithms, AI, databases, internships.', kz:'Алгоритмдер, ЖИ, деректер базасы, тәжірибе.'} },
+      { code:'EE-BS', title:{ru:'Electrical & Power Engineering', en:'Electrical & Power Engineering', kz:'Электр және энергетика инженериясы'}, desc:{ru:'Энергетические системы и автоматизация.', en:'Power systems and automation.', kz:'Энергетикалық жүйелер және автоматтандыру.'} }
+    ],
+    admissions:{ requirements:{ru:['Аттестат/диплом','Вступительные тесты'], en:['Certificate/diploma','Entrance tests'], kz:['Аттестат/диплом','Кіріс емтихандар']}, deadlines:'1 июня — 31 августа', scholarships:{ru:['Корпоративные'], en:['Corporate scholarships'], kz:['Корпоративтік стипендиялар']} },
+    ielts_min:5.5, ent_min:65,
+    tuition:{undergrad_local:400000, undergrad_international:2000},
+    contact:{email:'admission@kbtu.edu.kz', site:'https://kbtu.edu.kz', address:'Tynyshpaev St 52, Almaty, Kazakhstan'},
+    logo:'images/kbtu2.jpg', tour:{type:'image', src:'images/kbtu.jpg'}, sidePhotos:['images/kbtu3.png','images/kbtu4.jpg']
+  },
+  {
+    id:'kaznu',
+    name:{ru:'Al-Farabi Kazakh National University (KazNU)', en:'Al-Farabi Kazakh National University (KazNU)', kz:'Әл-Фараби атындағы Қазақ Ұлттық Университеті (KazNU)'},
+    city:'Алматы', type:'public',
+    short:{ru:'Классический крупный университет с широкой исследовательской базой.', en:'Large classical university with broad research base.', kz:'Зерттеу базасы кең классикалық университет.'},
+    full:{ru:'KazNU охватывает гуманитарные и точные науки, большой кампус, развитые лаборатории.', en:'KazNU covers humanities and sciences, big campus and labs.', kz:'KazNU гуманитарлық және нақты ғылымдарды қамтиды, үлкен кампус және зертханалар.'},
+    mission:{ru:'Продвижение науки и образование лидеров региона.', en:'Advancing science and educating regional leaders.', kz:'Ғылымды дамыту және аймақ жетекшілерін дайындау.'},
+    programs:[
+      { code:'BIO-BS', title:{ru:'Biology', en:'Biology', kz:'Биология'}, desc:{ru:'Лабораторные практики и исследования.', en:'Labs and research projects.', kz:'Зертханалық тәжірибелер және зерттеулер.'} },
+      { code:'CS-MS', title:{ru:'Computer Science (MS)', en:'Computer Science (MS)', kz:'Компьютерлік ғылым (магистратура)'}, desc:{ru:'AI, Data Science', en:'AI, Data Science', kz:'ЖИ, Деректер ғылымы'} }
+    ],
+    admissions:{ requirements:{ru:['Аттестат/диплом','Вступительные экзамены'], en:['Certificate/diploma','Entrance exams'], kz:['Аттестат/диплом','Кіріс емтихандары']}, deadlines:'1 мая — 30 июня', scholarships:{ru:['Ректорские'], en:['Rectoral scholarships'], kz:['Ректорлық стипендиялар']} },
+    ielts_min:5.0, ent_min:55,
+    tuition:{undergrad_local:200000, undergrad_international:1500},
+    contact:{email:'info@kaznu.kz', site:'https://www.kaznu.kz', address:'Al-Farabi Ave 71, Almaty, Kazakhstan'},
+    logo:'images/kazgu.webp', tour:{type:'glb', src:'models/kaznu3.webp', fallback:'images/kaznu5.webp'}, sidePhotos:['images/kaznu4.jpg','images/kazgulogo.webp']
+  },
+  {
+    id:'kimep',
+    name:{ru:'KIMEP University', en:'KIMEP University', kz:'KIMEP University'},
+    city:'Алматы', type:'private',
+    short:{ru:'Англоязычные программы бизнеса с международными связями.', en:'English-language business programs with international ties.', kz:'Халықаралық байланысы бар ағылшын тіліндегі бизнес бағдарламалар.'},
+    full:{ru:'KIMEP славится бизнес-направлениями и активным карьерным сопровождением выпускников.', en:'KIMEP is known for business programs and career support.', kz:'KIMEP бизнес бағдарламаларымен және мансаптық қолдаумен танымал.'},
+    mission:{ru:'Международное бизнес-образование и подготовка лидеров.', en:'International business education and leader development.', kz:'Халықаралық бизнес-білім және көшбасшыларды дайындау.'},
+    programs:[
+      { code:'BBA', title:{ru:'Business Administration', en:'Business Administration', kz:'Бизнес әкімшілігі'}, desc:{ru:'Менеджмент, финансы, маркетинг.', en:'Management, finance, marketing.', kz:'Басқару, қаржы, маркетинг.'} },
+      { code:'MBA', title:{ru:'MBA', en:'MBA', kz:'MBA'}, desc:{ru:'Кейсы и практические проекты.', en:'Case studies and practical projects.', kz:'Кейстер және практикалық жобалар.'} }
+    ],
+    admissions:{ requirements:{ru:['Аттестат/диплом','CV','Мотивационное письмо'], en:['Certificate/diploma','CV','Motivation letter'], kz:['Аттестат/диплом','CV','Мотивациялық хат']}, deadlines:'1 июня — 31 июля', scholarships:{ru:['Merit-based'], en:['Merit-based'], kz:['Талап бойынша']} },
+    ielts_min:6.0, ent_min:70,
+    tuition:{undergrad_local:1200000, undergrad_international:6000},
+    contact:{email:'admissions@kimep.kz', site:'https://www.kimep.kz', address:'Satpayev St 2A, Almaty, Kazakhstan'},
+    logo:'images/kimep2.jpg', tour:{type:'image', src:'images/kimep1.jpg'}, sidePhotos:['images/kimep_side1.jpg','images/kimep_side2.jpg']
+  }
+];
+
+// ---------- глобальные переменные ----------
+let lang = 'ru'; // default
+let selectedUniId = null;
+const listEl = document.getElementById('list');
+const contentPanel = document.getElementById('contentPanel');
+const cityFilter = document.getElementById('cityFilter');
+const typeFilter = document.getElementById('typeFilter');
+const compareEl = document.getElementById('compare');
+const modalRoot = document.getElementById('modalRoot');
+const welcomeRoot = document.getElementById('welcomeRoot');
+const COMPARE = new Set();
+
+// ---------- утилиты ----------
+function escapeHtml(str){ if(str === null || str === undefined) return ''; return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"); }
+function prefetch(src){ if(!src) return; const i=new Image(); i.src=src; }
+function formatCurrency(n){ if(typeof n === 'number') return n.toLocaleString('ru-RU'); return n; }
+function t(key){ return UI_STRINGS[lang][key] || UI_STRINGS.ru[key] || key; }
+function getUniField(u, field){ // field can be string or object {ru,en,kz}
+  if(!u) return '';
+  const val = u[field];
+  if(val === undefined) return '';
+  if(typeof val === 'object' && val !== null){
+    return val[lang] || val.ru || '';
+  }
+  return val;
+}
+function getProgTitle(p){ if(p.title && typeof p.title === 'object') return p.title[lang] || p.title.ru || ''; return p.title || ''; }
+function getProgDesc(p){ if(p.desc && typeof p.desc === 'object') return p.desc[lang] || p.desc.ru || ''; return p.desc || ''; }
+
+// ---------- language switch ----------
+const langSelect = document.getElementById('langSelect');
+langSelect.value = lang;
+langSelect.addEventListener('change', e=> updateLanguage(e.target.value));
+function updateLanguage(newLang){
+  lang = newLang;
+  // update UI text nodes
+  document.getElementById('btnExportJSON').textContent = t('exportJSON');
+  document.getElementById('btnImportJSON').textContent = t('importJSON');
+  document.getElementById('btnAdmin').textContent = t('admin');
+  document.getElementById('filtersLabel').textContent = t('filters');
+  document.getElementById('hintPrefetch').textContent = t('hintPrefetch');
+  document.getElementById('welcomeH2').textContent = t('welcomeH2');
+  document.getElementById('welcomeP').textContent = t('welcomeP');
+  document.getElementById('btnSearch').textContent = t('btnSearch');
+  document.getElementById('btnClear').textContent = t('btnClear');
+  document.getElementById('btnAdd').textContent = t('btnAdd');
+  document.getElementById('compareTitle').textContent = t('compareTitle');
+  document.getElementById('compareHint').textContent = t('compareHint');
+  document.getElementById('btnCompare').textContent = t('btnCompare');
+  document.getElementById('btnExportCSV').textContent = t('btnExportCSV');
+  document.getElementById('q').placeholder = t('placeholderSearch');
+
+  // re-render lists/details
+  renderFilters();
+  renderList();
+  renderCompare();
+  if(selectedUniId) showDetail(selectedUniId);
+}
+
+// ---------- render filters & list ----------
+function renderFilters(){
+  const cities = Array.from(new Set(UNIS.map(u=>u.city)));
+  cityFilter.innerHTML = '<option value="">' + (lang==='ru' ? 'Все города' : lang==='en' ? 'All cities' : 'Барлық қалалар') + '</option>' + cities.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+}
+renderFilters();
+
+function renderList(list = UNIS){
+  listEl.innerHTML = '';
+  list.forEach(u=>{
+    const imgSrc = (u.tour && u.tour.src) ? u.tour.src : (u.logo || '');
+    const item = document.createElement('div'); item.className='uni';
+    item.innerHTML = `
+      <div class="thumb"><img src="${escapeHtml(imgSrc)}" loading="lazy" alt="${escapeHtml(getUniField(u,'name'))}"></div>
+      <div class="meta">
+        <strong>${escapeHtml(getUniField(u,'name'))}</strong>
+        <div class="sub small">${escapeHtml(u.city)} · ${escapeHtml(u.type)}</div>
+        <div class="small" style="margin-top:6px">${escapeHtml(getUniField(u,'short'))}</div>
+      </div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+        <input type="checkbox" class="cmpbox" data-id="${escapeHtml(u.id)}" title="${escapeHtml(t('addToCompare')||'Добавить к сравнению')}">
+        <button class="btn ghost btnOpen" data-id="${escapeHtml(u.id)}">${escapeHtml(t('more')||'Открыть')}</button>
+      </div>`;
+    item.addEventListener('mouseenter', ()=>{ prefetch(u.logo); if(u.tour && u.tour.src) prefetch(u.tour.src); (u.sidePhotos||[]).forEach(p=>prefetch(p)); });
+    item.addEventListener('click', (e)=>{ if(e.target.tagName.toLowerCase() === 'input' || e.target.classList.contains('btn')) return; showDetail(u.id); });
+    listEl.appendChild(item);
+  });
+
+  document.querySelectorAll('.cmpbox').forEach(cb=>{
+    cb.addEventListener('change', e => toggleCompareCheckbox(e.target));
+    cb.checked = COMPARE.has(cb.dataset.id);
+  });
+  document.querySelectorAll('.btnOpen').forEach(b => b.addEventListener('click', e => showDetail(e.currentTarget.dataset.id)));
+}
+
+// ---------- search & filter ----------
+document.getElementById('btnSearch').addEventListener('click', doSearch);
+document.getElementById('btnClear').addEventListener('click', ()=>{ document.getElementById('q').value=''; cityFilter.value=''; typeFilter.value=''; renderList(); });
+
+function doSearch(){
+  const q = (document.getElementById('q').value||'').toLowerCase().trim();
+  const city = cityFilter.value; const type = typeFilter.value;
+  const filtered = UNIS.filter(u=>{
+    if(city && u.city !== city) return false;
+    if(type && u.type !== type) return false;
+    if(!q) return true;
+    const name = getUniField(u,'name').toLowerCase();
+    const mission = getUniField(u,'mission').toLowerCase();
+    const programsText = (u.programs||[]).map(p=>getProgTitle(p).toLowerCase()).join(' ');
+    return name.includes(q) || mission.includes(q) || programsText.includes(q);
+  });
+  renderList(filtered);
+}
+
+// ---------- show detail (multilang aware) ----------
+function showDetail(id){
+  const u = UNIS.find(x=>x.id===id); if(!u) return;
+  selectedUniId = id;
+  const sides = (u.sidePhotos||[]).slice(0,2).map(p=>`<div class="side-photo"><img src="${escapeHtml(p)}" alt=""></div>`).join('');
+  const programsHtml = (u.programs||[]).map(p=>`<div class="program"><strong style="color:var(--accent-strong)">${escapeHtml(getProgTitle(p))}</strong><div class="small" style="margin-top:6px">${escapeHtml(getProgDesc(p))}</div></div>`).join('');
+  const reqShort = (u.admissions && u.admissions.requirements && u.admissions.requirements[lang]) ? u.admissions.requirements[lang].slice(0,3).join(', ') + (u.admissions.requirements[lang].length>3 ? ', ...' : '') : (u.admissions && u.admissions.requirements ? (Array.isArray(u.admissions.requirements) ? u.admissions.requirements.slice(0,3).join(', ') : '') : '—');
+  const tuitionHtml = u.tuition ? `<div><strong>${lang==='ru' ? 'Стоимость (примерно):' : lang==='en' ? 'Tuition (approx):' : 'Баға (шамамен):'}</strong> <span class="badge">${u.tuition.undergrad_local ? formatCurrency(u.tuition.undergrad_local) + ' KZT' : '—'}</span> <span class="small">(${lang==='ru'?'локально':lang==='en'?'local':'жергілікті'})</span></div><div class="small" style="margin-top:6px"><strong>${lang==='ru'?'Иностранные/магистратура:':'International/Masters:'}</strong> ${u.tuition.undergrad_international ? '$' + u.tuition.undergrad_international : (u.tuition.masters ? formatCurrency(u.tuition.masters) + ' KZT' : '—')}</div>` : '';
+  const ieltsText = u.ielts_min ? `${u.ielts_min}` : '—';
+  const entText = u.ent_min ? `${u.ent_min}` : '—';
+
+  const queryParts = [];
+  if(u.contact && u.contact.address) queryParts.push(u.contact.address);
+  queryParts.push(getUniField(u,'name'));
+  queryParts.push(u.city || '');
+  const mapQuery = encodeURIComponent(queryParts.join(' ').trim());
+  const mapSrc = `https://www.google.com/maps?q=${mapQuery}&z=15&output=embed`;
+
+  contentPanel.innerHTML = `
+    <div class="hero">
+      <div class="logo-large"><img src="${escapeHtml(u.logo || '')}" alt="${escapeHtml(getUniField(u,'name'))}"></div>
+      <div class="title-block" style="flex:1">
+        <h2>${escapeHtml(getUniField(u,'name'))}</h2>
+        <div class="muted">${escapeHtml(u.city)} · ${escapeHtml(u.type)} · <span class="small">${escapeHtml(getUniField(u,'short'))}</span></div>
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="openApply('${escapeHtml(u.contact && u.contact.site ? u.contact.site : '')}')">${escapeHtml(t('admission'))}</button>
+          <button class="btn" onclick="openTour('${escapeHtml(u.id)}')">${escapeHtml(t('openTour'))}</button>
+          <button class="btn ghost" onclick="toggleExpand(this)">${escapeHtml(t('more'))}</button>
+        </div>
+        <div style="margin-top:10px" class="small">${escapeHtml(getUniField(u,'short'))} <span style="margin-left:8px;color:var(--muted)">• ${lang==='ru'?'Требования (ЕНТ/IELTS):':'Requirements (ENT/IELTS):'} ${escapeHtml(entText)} / ${escapeHtml(ieltsText)}</span></div>
+        <div style="margin-top:8px" class="small">Contacts: ${escapeHtml(u.contact ? u.contact.email : '—')} · <a style="color:var(--accent2)" href="${u.contact ? u.contact.site : '#'}" target="_blank" rel="noopener">${u.contact ? u.contact.site : ''}</a></div>
+      </div>
+      <div class="summary" style="margin-top:12px;align-items:flex-start">
+        <div class="text"></div>
+        <div class="sides">${sides}</div>
+      </div>
+    </div>
+
+    <div class="sections">
+      <div class="card reveal" data-reveal><h3>${lang==='ru'?'Ключевые цифры и стоимость':'Key numbers & tuition'}</h3>
+        ${tuitionHtml}
+        <p style="margin-top:10px" class="small"><strong>ЕНТ:</strong> ${escapeHtml(entText)}. <strong>IELTS:</strong> ${escapeHtml(ieltsText)}</p>
+      </div>
+
+      <div class="card reveal" data-reveal><h3>${lang==='ru'?'Миссия':'Mission'}</h3><p>${escapeHtml(getUniField(u,'mission'))}</p></div>
+
+      <div class="card reveal" data-reveal><h3>${lang==='ru'?'Академические программы':'Academic programs'}</h3><div class="programs-grid">${programsHtml || '<div class="small">—</div>'}</div></div>
+
+      <div class="card reveal" data-reveal><h3>${lang==='ru'?'Приём — требования и процесс':'Admissions — requirements & process'}</h3>
+        <p><strong>${lang==='ru'?'Что нужно:':'What you need:'}</strong> ${(u.admissions && u.admissions.requirements && u.admissions.requirements[lang]) ? escapeHtml(u.admissions.requirements[lang].join(', ')) : (u.admissions && Array.isArray(u.admissions.requirements) ? escapeHtml(u.admissions.requirements.join(', ')) : '—')}</p>
+        <p class="small"><strong>${lang==='ru'?'Процесс:':'Process:'}</strong> ${escapeHtml(u.admissions && u.admissions.process ? u.admissions.process : '—')}</p>
+        <p class="small"><strong>${lang==='ru'?'Сроки:':'Deadlines:'}</strong> ${escapeHtml(u.admissions && u.admissions.deadlines ? u.admissions.deadlines : '—')}</p>
+      </div>
+
+      <div class="card model-wrap reveal" id="modelWrap" data-reveal>
+        ${u.tour && u.tour.type==='glb' ? `<model-viewer src="${escapeHtml(u.tour.src)}" camera-controls auto-rotate style="width:100%;height:100%"></model-viewer>` : `<img src="${escapeHtml(u.tour && u.tour.src ? u.tour.src : (u.logo || ''))}" alt="tour">`}
+      </div>
+
+      <div class="card map-card reveal" data-reveal>
+        <iframe class="map-iframe" src="${mapSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <div id="expanded" style="display:none;margin-top:12px">
+      <div class="card"><h3>${lang==='ru'?'Полная информация':'Full information'}</h3>
+        <p>${escapeHtml(getUniField(u,'full'))}</p>
+        <p class="small"><strong>${lang==='ru'?'Доп. требования для иностранцев:':'Extra requirements for international students:'}</strong> паспорт/копии, подтверждение средств, страховка, подтверждение языка (IELTS/TOEFL).</p>
+      </div>
+    </div>
+  `;
+  setTimeout(()=> {
+    document.querySelectorAll('.reveal').forEach((el,i)=> setTimeout(()=> el.classList.add('show'), i*90));
+    document.querySelectorAll('.program').forEach((p,i)=> setTimeout(()=> p.classList.add('show'), 200 + i*70));
+  },60);
+}
+
+// ---------- toggle expand ----------
+function toggleExpand(btn){
+  const expanded = document.getElementById('expanded');
+  if(!expanded) return;
+  if(expanded.style.display === 'none'){ expanded.style.display='block'; btn.classList.add('pulse'); btn.textContent = t('more')==='More' && lang==='en' ? 'Collapse' : (lang==='kz'?'Жабу':'Свернуть'); expanded.scrollIntoView({behavior:'smooth',block:'center'}); }
+  else { expanded.style.display='none'; btn.classList.remove('pulse'); btn.textContent = t('more'); }
+}
+
+// ---------- map modal ----------
+function openMapModal(id){
+  const u = UNIS.find(x=>x.id===id); if(!u) return;
+  const queryParts = [];
+  if(u.contact && u.contact.address) queryParts.push(u.contact.address);
+  queryParts.push(getUniField(u,'name'));
+  queryParts.push(u.city || '');
+  const mapQuery = encodeURIComponent(queryParts.join(' ').trim());
+  const mapSrc = `https://www.google.com/maps?q=${mapQuery}&z=16&output=embed`;
+  modalRoot.innerHTML = `<div class="modal-backdrop show" id="mb"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">${escapeHtml(getUniField(u,'name'))} — ${escapeHtml(t('openMap'))}</h3><button class="close-x" id="closeModal">✕</button></div><div style="height:80vh;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#021224"><iframe class="map-iframe" src="${mapSrc}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></div>`;
+  document.getElementById('closeModal').addEventListener('click', ()=> modalRoot.innerHTML='');
+  document.getElementById('mb').addEventListener('click',(e)=> { if(e.target.id === 'mb') modalRoot.innerHTML=''; });
+}
+
+// ---------- tour modal ----------
+function openTour(id){
+  const u = UNIS.find(x=>x.id===id); if(!u) return;
+  modalRoot.innerHTML = `<div class="modal-backdrop show" id="mb"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">${escapeHtml(getUniField(u,'name'))} — ${escapeHtml(t('openTour'))}</h3><button class="close-x" id="closeModal">✕</button></div><div style="display:flex;gap:12px"><div style="flex:1"><div style="height:520px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#021224;display:flex;align-items:center;justify-content:center">${u.tour && u.tour.type==='glb' ? `<model-viewer src="${escapeHtml(u.tour.src)}" camera-controls auto-rotate style="width:100%;height:100%"></model-viewer>` : `<img src="${escapeHtml(u.tour && u.tour.src ? u.tour.src : (u.logo || ''))}" style="width:100%;height:100%;object-fit:cover">`}</div></div><div style="width:300px"><h4>${escapeHtml(t('admission'))}</h4><p class="small"><strong>${lang==='ru'?'Город':'City'}:</strong> ${escapeHtml(u.city)}</p><p class="small"><strong>${lang==='ru'?'Тип':'Type'}:</strong> ${escapeHtml(u.type)}</p><p class="small"><strong>Contact:</strong> ${u.contact ? escapeHtml(u.contact.email) : '—'}</p><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px"><button class="btn" onclick="openApply('${escapeHtml(u.contact && u.contact.site ? u.contact.site : '')}')">${escapeHtml(t('admission'))}</button><button class="btn map" onclick="openMapModal('${escapeHtml(u.id)}')">${escapeHtml(t('openMap'))}</button></div></div></div></div></div>`;
+  document.getElementById('closeModal').addEventListener('click', ()=> modalRoot.innerHTML='');
+  document.getElementById('mb').addEventListener('click',(e)=> { if(e.target.id === 'mb') modalRoot.innerHTML=''; });
+}
+
+// ---------- open apply ----------
+function openApply(url){ if(!url || url === '') return alert(t('admission') + ': ' + url); window.open(url,'_blank'); }
+
+// ---------- compare logic ----------
+function toggleCompareCheckbox(input){ const id = input.dataset.id; if(!id) return; if(input.checked){ if(COMPARE.size >= 4){ alert(lang==='ru'?'Можно выбрать до 4 вузов':'You can select up to 4 universities'); input.checked=false; return; } COMPARE.add(id); } else { COMPARE.delete(id); } renderCompare(); }
+function renderCompare(){ compareEl.innerHTML = ''; if(COMPARE.size === 0){ compareEl.innerHTML = `<div class="small">${escapeHtml(t('compareHint'))}</div>`; return; } Array.from(COMPARE).forEach(id=>{ const u = UNIS.find(x=>x.id===id); if(!u) return; const node = document.createElement('div'); node.className='compareCard'; node.innerHTML = `<div style="display:flex;gap:10px;align-items:center"><div style="width:44px;height:44px;border-radius:8px;overflow:hidden"><img src="${escapeHtml(u.logo || '')}" style="width:100%;height:100%;object-fit:cover"></div><div><strong style="font-size:14px">${escapeHtml(getUniField(u,'name'))}</strong><div class="small">${escapeHtml(u.city)} · ${escapeHtml(u.type)}</div></div></div><div style="display:flex;gap:8px;align-items:center"><button class="btn ghost" onclick="showDetail('${escapeHtml(u.id)}')">${escapeHtml(t('openProfile'))}</button><button class="btn ghost" onclick="removeFromCompare('${escapeHtml(u.id)}')">${escapeHtml(t('btnClear')||'Убрать')}</button></div>`; compareEl.appendChild(node); }); }
+function removeFromCompare(id){ COMPARE.delete(id); document.querySelectorAll(`input.cmpbox[data-id='${id}']`).forEach(cb=>cb.checked=false); renderCompare(); }
+
+// ---------- compare modal & export ----------
+document.getElementById('btnCompare').addEventListener('click', ()=> {
+  if(COMPARE.size < 2) { alert(lang==='ru'?'Выберите минимум 2 вуза для сравнения':'Choose at least 2 universities to compare'); return; }
+  const ids = Array.from(COMPARE); const selected = ids.map(id=>UNIS.find(u=>u.id===id)).filter(Boolean);
+  const rows = [
+    {k: lang==='ru'?'Город':'City', f:u=>u.city},
+    {k: lang==='ru'?'Тип':'Type', f:u=>u.type},
+    {k: lang==='ru'?'Программы':'Programs', f:u=>(u.programs||[]).map(p=>getProgTitle(p)).join('; ')},
+    {k: lang==='ru'?'ЕНТ (мин)':'ENT (min)', f:u=>u.ent_min || ''},
+    {k: lang==='ru'?'IELTS (мин)':'IELTS (min)', f:u=>u.ielts_min || ''},
+    {k: lang==='ru'?'Стоимость (лок)':'Tuition (local)', f:u=>u.tuition && u.tuition.undergrad_local ? formatCurrency(u.tuition.undergrad_local) + ' KZT' : ''},
+    {k: lang==='ru'?'Сроки приёма':'Deadlines', f:u=>u.admissions && u.admissions.deadlines || ''}
+  ];
+  let html = `<div class="modal-backdrop show"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${escapeHtml(t('compareTitle'))}</h3><button class="close-x" id="closeCompare">✕</button></div><div style="margin-top:12px;overflow:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:8px">Критерий</th>${selected.map(s=>`<th style="text-align:left;padding:8px">${escapeHtml(getUniField(s,'name'))}</th>`).join('')}</tr></thead><tbody>`;
+  rows.forEach(r=>{
+    const vals = selected.map(u => (r.f(u)||'').toString().trim());
+    const allEqual = vals.every(v=>v === vals[0]);
+    html += `<tr style="border-top:1px solid rgba(255,255,255,0.04)"><td style="padding:8px;vertical-align:top"><strong>${escapeHtml(r.k)}</strong></td>`;
+    vals.forEach(v => html += `<td style="padding:8px;vertical-align:top" class="${allEqual ? 'diff-no' : 'diff-yes'}">${escapeHtml(v) || '—'}</td>`);
+    html += `</tr>`;
+  });
+  html += `</tbody></table></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="exportCompareCSV">${escapeHtml(t('btnExportCSV'))}</button><button class="btn ghost" id="closeCompare2">✕</button></div></div></div>`;
+  modalRoot.innerHTML = html;
+  document.getElementById('closeCompare').addEventListener('click', ()=> modalRoot.innerHTML='');
+  document.getElementById('closeCompare2').addEventListener('click', ()=> modalRoot.innerHTML='');
+  document.getElementById('exportCompareCSV').addEventListener('click', ()=> exportCompareCSV(selected));
+});
+function exportCompareCSV(selected){
+  let csv = 'name,city,type,programs,ent_min,ielts_min,tuition_local,deadlines\n';
+  selected.forEach(u=> csv += `"${getUniField(u,'name').replace(/"/g,'""')}","${u.city}","${u.type}","${(u.programs||[]).map(p=>getProgTitle(p)).join('; ')}","${u.ent_min||''}","${u.ielts_min||''}","${u.tuition && u.tuition.undergrad_local ? u.tuition.undergrad_local : ''}","${u.admissions && u.admissions.deadlines ? u.admissions.deadlines : ''}"\n`);
+  const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='compare.csv'; a.click(); URL.revokeObjectURL(url);
+}
+
+// ---------- export JSON & add univ ----------
+document.getElementById('btnExportJSON').addEventListener('click', ()=>{ const data = JSON.stringify(UNIS, null, 2); const blob = new Blob([data], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='university_data.json'; a.click(); URL.revokeObjectURL(url); });
+document.getElementById('btnAdd').addEventListener('click', ()=>{ const id = prompt('ID (lat)'); if(!id) return; const name = prompt('Название (RU)'); if(!name) return; const newU = { id, name:{ru:name,en:name,kz:name}, city:'', type:'public', short:{ru:'Новый',en:'New',kz:'Жаңа'}, programs:[], admissions:{requirements:[],deadlines:''}, tuition:{}, ielts_min:null, ent_min:null, contact:{email:'',site:'',address:''}, logo:'', tour:{type:'image',src:''}, sidePhotos:[] }; UNIS.unshift(newU); renderFilters(); renderList(); });
+
+// ---------- welcome + quiz (simple, multilingual UI texts) ----------
+function showWelcome(){
+  welcomeRoot.innerHTML = `<div class="center-screen" id="welcomeWrap"><div class="welcome-card"><h2>${escapeHtml(t('welcomeH2'))}</h2><p class="small">${escapeHtml(t('welcomeP'))}</p><div style="display:flex;gap:12px;justify-content:center;margin-top:18px"><button class="btn" id="enterBtn">${escapeHtml(t('welcomeEnter'))}</button><button class="btn ghost" id="quizBtn">${escapeHtml(t('welcomeQuiz'))}</button></div><div style="margin-top:12px" class="small">${escapeHtml(t('quizTime'))}</div></div></div>`;
+  document.getElementById('enterBtn').addEventListener('click', ()=> welcomeRoot.innerHTML='');
+  document.getElementById('quizBtn').addEventListener('click', ()=> { welcomeRoot.innerHTML=''; startQuiz(); });
+}
+showWelcome();
+
+// ---------- simple quiz (keeps labels multilingual) ----------
+function startQuiz(){
+  const stepsTemplates = {
+    ru: [
+      {id:'career', q:'Кем хочешь стать / направление?', type:'choice', choices:['Инженер / Тех','Компьютерные науки / AI','Бизнес / Экономика','Биология / Медицина','Юриспруденция / Право','Гуманитарные науки']},
+      {id:'city', q:'Город (предпочтение)?', type:'choice', choices:['Алматы','Астана','Не важно']},
+      {id:'budget', q:'Бюджет на обучение в год (KZT)', type:'choice', choices:['Низкий (~<300k)','Средний (~300k–1M)','Высокий (>1M)']},
+      {id:'ent', q:'ЕНТ (если есть) — укажи балл (0–140)', type:'input', inputType:'number'},
+      {id:'ielts', q:'IELTS (если есть) — укажи балл', type:'input', inputType:'number'}
+    ],
+    en: [
+      {id:'career', q:'Which career / field do you want?', type:'choice', choices:['Engineer / Tech','Computer Science / AI','Business / Economics','Biology / Medicine','Law','Humanities']},
+      {id:'city', q:'Preferred city?', type:'choice', choices:['Almaty','Astana','No preference']},
+      {id:'budget', q:'Budget per year (KZT)', type:'choice', choices:['Low (<300k)','Medium (300k–1M)','High (>1M)']},
+      {id:'ent', q:'ENT score (if any)', type:'input', inputType:'number'},
+      {id:'ielts', q:'IELTS score (if any)', type:'input', inputType:'number'}
+    ],
+    kz: [
+      {id:'career', q:'Қандай маман болғың келеді?', type:'choice', choices:['Инженер / Тех','Компьютерлік ғылымдар / AI','Бизнес / Экономика','Биология / Медицина','Заң','Гуманитарлық ғылымдар']},
+      {id:'city', q:'Қала (таңдау)?', type:'choice', choices:['Алматы','Астана','Маңызды емес']},
+      {id:'budget', q:'Бюджет (жылына, KZT)', type:'choice', choices:['Төмен (<300k)','Орташа (300k–1M)','Жоғары (>1M)']},
+      {id:'ent', q:'ЕНТ (бар болса) — балы', type:'input', inputType:'number'},
+      {id:'ielts', q:'IELTS (бар болса) — балы', type:'input', inputType:'number'}
+    ]
+  };
+
+  const steps = stepsTemplates[lang] || stepsTemplates.ru;
+  let answers = {}; let cur = 0;
+  function renderStep(){
+    const step = steps[cur];
+    const html = `<div class="modal-backdrop show" id="quizWrap"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0">${escapeHtml(step.q)}</h3><button class="close-x" id="closeQuiz">✕</button></div><div class="step">${step.type === 'choice' ? `<div class="quiz-choices">${step.choices.map(c=>`<div class="choice" data-val="${escapeHtml(c)}">${escapeHtml(c)}</div>`).join('')}</div>` : `<div style="margin-top:8px"><input id="quizInput" type="${step.inputType || 'text'}" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)"></div>`}</div><div style="display:flex;gap:8px;justify-content:space-between;margin-top:12px"><div><button class="btn ghost" id="prevBtn" ${cur===0?'disabled':''}>${lang==='ru'?'Назад':lang==='en'?'Back':'Артқа'}</button></div><div style="display:flex;gap:8px"><button class="btn ghost" id="skipBtn">${lang==='ru'?'Пропустить':lang==='en'?'Skip':'Өткізу'}</button><button class="btn" id="nextBtn">${cur===steps.length-1? (lang==='ru'?'Завершить':lang==='en'?'Finish':'Аяқтау') : (lang==='ru'?'Далее':lang==='en'?'Next':'Келесі')}</button></div></div></div></div>`;
+    modalRoot.innerHTML = html;
+    document.getElementById('closeQuiz').addEventListener('click', ()=> modalRoot.innerHTML='');
+    document.getElementById('prevBtn').addEventListener('click', ()=> { if(cur>0) cur--; renderStep(); });
+    document.getElementById('skipBtn').addEventListener('click', ()=> { answers[step.id]=null; cur++; if(cur>=steps.length) finishQuiz(); else renderStep(); });
+    document.getElementById('nextBtn').addEventListener('click', ()=> {
+      if(step.type==='choice'){ const sel=document.querySelector('.choice.active'); answers[step.id]= sel ? sel.dataset.val : null; }
+      else { const val=document.getElementById('quizInput').value.trim(); answers[step.id]= val===''?null:val; }
+      cur++; if(cur>=steps.length) finishQuiz(); else renderStep();
+    });
+    if(step.type==='choice'){
+      document.querySelectorAll('.choice').forEach(c=>{ c.addEventListener('click', e=>{ document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active')); e.currentTarget.classList.add('active'); }); if(answers[step.id] && answers[step.id] === c.dataset.val) c.classList.add('active'); });
+    } else { const inp=document.getElementById('quizInput'); if(answers[step.id]) inp.value = answers[step.id]; }
+  }
+
+  function finishQuiz(){
+    modalRoot.innerHTML=''; // compute simple scoring
+    const ent = answers.ent ? Number(answers.ent) : null;
+    const ielts = answers.ielts ? Number(answers.ielts) : null;
+    const budget = answers.budget || null; const career = answers.career || null; const cityPref = answers.city || null;
+    const scored = UNIS.map(u=>{
+      let score=0;
+      if(career){ const cLow = career.toString().toLowerCase(); const pText = (u.programs||[]).map(p=>getProgTitle(p).toLowerCase()).join(' '); if(cLow.includes('инженер') && pText.includes('engineer')) score+=3; if(cLow.includes('computer') && pText.includes('computer')) score+=3; if(cLow.includes('бизнес') && pText.includes('business')) score+=3; if(cLow.includes('tech') && pText.includes('computer')) score+=2; }
+      if(cityPref){ if(cityPref==='Не важно' || cityPref==='No preference' || cityPref==='Маңызды емес') score += 1; else if(cityPref===u.city) score += 2; }
+      if(budget && u.tuition && u.tuition.undergrad_local){ const cost=u.tuition.undergrad_local; if((budget+'').includes('Низкий') && cost<=300000) score+=2; if((budget+'').includes('Low') && cost<=300000) score+=2; if((budget+'').includes('Средний') && cost>300000 && cost<=1000000) score+=2; if((budget+'').includes('Medium') && cost>300000 && cost<=1000000) score+=2; if((budget+'').includes('Высокий') && cost>1000000) score+=2; if((budget+'').includes('High') && cost>1000000) score+=2; }
+      if(ent!==null && u.ent_min){ if(ent>=u.ent_min) score+=2; else if(ent>=u.ent_min-10) score+=1; }
+      if(ielts!==null && u.ielts_min){ if(ielts>=u.ielts_min) score+=2; else if(ielts>=u.ielts_min-0.5) score+=1; }
+      return {uni:u, score};
+    });
+    scored.sort((a,b)=>b.score-a.score);
+    const top = scored.slice(0,3);
+    let recHtml = `<div class="modal-backdrop show"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">${lang==='ru'?'Рекомендации':'Recommendations'}</h3><button class="close-x" id="closeRec">✕</button></div><div style="margin-top:12px"><p class="small">${lang==='ru'?'По результатам опроса:':'Based on your answers:'}</p><div style="display:grid;gap:12px;margin-top:8px">`;
+    top.forEach(({uni,score})=>{
+      recHtml += `<div style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent)"><div style="display:flex;gap:12px;align-items:center"><div style="width:60px;height:60px;border-radius:8px;overflow:hidden"><img src="${escapeHtml(uni.logo||'')}" style="width:100%;height:100%;object-fit:cover"></div><div style="flex:1"><strong>${escapeHtml(getUniField(uni,'name'))}</strong><div class="small">${escapeHtml(uni.city)} · ${escapeHtml(uni.type)}</div></div><div style="text-align:right"><div class="small">score</div><strong>${score}</strong></div></div><div style="margin-top:8px" class="small"><strong>${lang==='ru'?'Почему:':'Why:'}</strong> ${escapeHtml(getReason(uni, career, cityPref, budget, ent, ielts))}</div><div style="margin-top:8px;display:flex;gap:8px"><button class="btn" onclick="showDetail('${escapeHtml(uni.id)}'); modalRoot.innerHTML='';">${escapeHtml(t('openProfile'))}</button><button class="btn ghost" onclick="addToCompare('${escapeHtml(uni.id)}')">${escapeHtml(t('addToCompare'))}</button><button class="btn map" onclick="openMapModal('${escapeHtml(uni.id)}')">${escapeHtml(t('openMap'))}</button></div></div>`;
+    });
+    recHtml += `</div></div></div></div>`;
+    modalRoot.innerHTML = recHtml;
+    document.getElementById('closeRec').addEventListener('click', ()=> modalRoot.innerHTML='');
+  }
+  renderStep();
+}
+
+function getReason(uni, career, cityPref, budget, ent, ielts){
+  let reasons = []; const pText = (uni.programs||[]).map(p=>getProgTitle(p).toLowerCase()).join(' ');
+  if(career){ const cLow = (career||'').toString().toLowerCase(); if(cLow.includes('инженер') && pText.includes('engineer')) reasons.push(lang==='ru'?'Сильные инженерные программы':'Strong engineering programs'); if(cLow.includes('computer') && pText.includes('computer')) reasons.push(lang==='ru'?'Сильные CS/AI программы':'Strong CS/AI programs'); if(cLow.includes('бизнес') && pText.includes('business')) reasons.push(lang==='ru'?'Сильные бизнес-программы':'Strong business programs'); }
+  if(cityPref && cityPref !== 'Не важно' && uni.city === cityPref) reasons.push(lang==='ru'?'Город совпадает с предпочтением':'City matches preference');
+  if(budget && uni.tuition && uni.tuition.undergrad_local){ const cost=uni.tuition.undergrad_local; if((budget+'').includes('Низкий') && cost<=300000) reasons.push(lang==='ru'?'Низкая стоимость':'Low tuition'); if((budget+'').includes('Low') && cost<=300000) reasons.push(lang==='ru'?'Низкая стоимость':'Low tuition'); if((budget+'').includes('Средний') && cost>300000 && cost<=1000000) reasons.push(lang==='ru'?'Подходит по бюджету':'Fits budget'); if((budget+'').includes('Medium') && cost>300000 && cost<=1000000) reasons.push(lang==='ru'?'Подходит по бюджету':'Fits budget'); if((budget+'').includes('Высокий') && cost>1000000) reasons.push(lang==='ru'?'Премиум-программы':'Premium programs'); }
+  if(ent!==null && uni.ent_min && ent>=uni.ent_min) reasons.push(lang==='ru'?'ЕНТ — подходит':'ENT — good match');
+  if(ielts!==null && uni.ielts_min && ielts>=uni.ielts_min) reasons.push(lang==='ru'?'Английский — подходит':'English — good match');
+  if(reasons.length===0) return lang==='ru'?'Общий матч — посмотри детали':'General match — check details';
+  return reasons.join('; ');
+}
+
+function addToCompare(id){ if(COMPARE.size>=4){ alert(lang==='ru'?'Максимум 4 вуза':'Maximum 4 universities'); return; } COMPARE.add(id); document.querySelectorAll(`input.cmpbox[data-id='${id}']`).forEach(cb=>cb.checked=true); renderCompare(); }
+
+// ---------- initial rendering ----------
+UNIS.forEach(u=>{ if(u.logo) prefetch(u.logo); if(u.tour && u.tour.src) prefetch(u.tour.src); (u.sidePhotos||[]).forEach(p=>prefetch(p)); });
+renderList();
+renderCompare();
+updateLanguage(lang);
+</script>
+</body>
+</html>
